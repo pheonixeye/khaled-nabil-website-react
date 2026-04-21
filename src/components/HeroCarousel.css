@@ -1,0 +1,100 @@
+.hero-carousel {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.hero-carousel-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+}
+
+.hero-carousel-slide.active {
+  opacity: 1;
+}
+
+.hero-carousel-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-carousel-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.45) 0%,
+    rgba(0, 0, 0, 0.55) 50%,
+    rgba(0, 0, 0, 0.65) 100%
+  );
+  z-index: 1;
+}
+
+[data-theme="dark"] .hero-carousel-overlay {
+  background: linear-gradient(
+    to bottom,
+    rgba(11, 15, 25, 0.6) 0%,
+    rgba(11, 15, 25, 0.75) 50%,
+    rgba(11, 15, 25, 0.85) 100%
+  );
+}
+
+/* When carousel is active, hero content needs higher z-index and white text */
+.hero.has-carousel .hero-content {
+  z-index: 2;
+}
+
+.hero.has-carousel h1,
+.hero.has-carousel .hero-subtitle {
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.hero.has-carousel .hero-subtitle {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.hero.has-carousel .hero-badge {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: var(--color-secondary-light);
+}
+
+.hero.has-carousel .text-gradient {
+  background: linear-gradient(135deg, #fff, var(--color-secondary-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Carousel dots */
+.hero-carousel-dots {
+  position: absolute;
+  bottom: var(--space-8);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: var(--space-2);
+  z-index: 3;
+}
+
+.hero-carousel-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  padding: 0;
+}
+
+.hero-carousel-dot.active {
+  background: var(--color-secondary);
+  width: 28px;
+  border-radius: var(--radius-full);
+}

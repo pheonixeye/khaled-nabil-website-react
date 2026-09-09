@@ -103,6 +103,24 @@ export function useBranches() {
   return { branches, loading };
 }
 
+export function useServices() {
+  const [services, setServices] = useState<RecordModel[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    pb.collection('services')
+      .getFullList({
+        sort: 'order',
+        filter: 'active = true',
+      })
+      .then(setServices)
+      .catch(console.error)
+      .finally(() => setLoading(false));
+  }, []);
+
+  return { services, loading };
+}
+
 export async function submitAppointment(data: {
   full_name: string;
   email: string;

@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLocale } from '../contexts/LocaleContext';
-import { useLatestArticles, useLatestCases, useBranches, useHeroSlides } from '../hooks/usePocketBase';
+import { useLatestArticles, useLatestCases, useBranches, useHeroSlides, useServices } from '../hooks/usePocketBase';
+import type { TranslationKey } from '../i18n/en';
 import ArticleCard from '../components/ArticleCard';
 import CaseReportCard from '../components/CaseReportCard';
 import BranchCard from '../components/BranchCard';
@@ -15,11 +16,13 @@ export default function HomePage() {
   const { cases, loading: casesLoading } = useLatestCases(4);
   const { branches, loading: branchesLoading } = useBranches();
   const { slides } = useHeroSlides();
+  const { services } = useServices();
   const [currentSlide, setCurrentSlide] = useState(0);
 
   const activeSlide = slides[currentSlide];
   const slideTitle = activeSlide ? (activeSlide[localizedField('title')] || activeSlide['title_en']) : null;
   const slideSubtitle = activeSlide ? (activeSlide[localizedField('subtitle')] || activeSlide['subtitle_en']) : null;
+  const previewServices = services.slice(0, 3);
 
   return (
     <>
@@ -62,26 +65,61 @@ export default function HomePage() {
             <p>{t('section_services_sub')}</p>
           </div>
           <div className="articles-grid">
-            {(['hair_transplant', 'fue', 'rhinoplasty'] as const).map(key => (
-              <div key={key} className="glass-card" style={{ padding: 'var(--space-6)' }}>
-                <div style={{
-                  width: 48, height: 48, borderRadius: 'var(--radius-lg)',
-                  background: 'linear-gradient(135deg, var(--color-primary), var(--color-secondary))',
-                  display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  marginBottom: 'var(--space-4)', color: 'white'
-                }}>
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
-                  </svg>
+            {previewServices.length > 0 ? (
+              previewServices.map(service => {
+                const title =
+                  service[localizedField('title')] ||
+                  service.title_en ||
+                  (service.key ? t(`service_${service.key}` as TranslationKey) : '');
+                const description =
+                  service[localizedField('description')] ||
+                  service.description_en ||
+                  (service.key ? t(`service_${service.key}_desc` as TranslationKey) : '');
+                const iconPath = service.icon || 'M22 12h-4l-3 9L9 3l-3 9H2';
+
+                return (
+                  <div key={service.id} className="glass-card" style={{ padding: 'var(--space-6)' }}>
+                    <div style={{
+                      width: 48, height: 48, borderRadius: 'var(--radius-lg)',
+                      background: 'linear-gradient(135deg, var(--color-primary), var(--color-secondary))',
+                      display: 'flex', alignItems: 'center', justifyContent: 'center',
+                      marginBottom: 'var(--space-4)', color: 'white'
+                    }}>
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                        <path d={iconPath} />
+                      </svg>
+                    </div>
+                    <h3 style={{ fontSize: 'var(--text-lg)', marginBottom: 'var(--space-2)' }}>
+                      {title}
+                    </h3>
+                    <p style={{ fontSize: 'var(--text-sm)', color: 'var(--color-text-light)' }}>
+                      {description}
+                    </p>
+                  </div>
+                );
+              })
+            ) : (
+              (['hair_transplant', 'fue', 'rhinoplasty'] as const).map(key => (
+                <div key={key} className="glass-card" style={{ padding: 'var(--space-6)' }}>
+                  <div style={{
+                    width: 48, height: 48, borderRadius: 'var(--radius-lg)',
+                    background: 'linear-gradient(135deg, var(--color-primary), var(--color-secondary))',
+                    display: 'flex', alignItems: 'center', justifyContent: 'center',
+                    marginBottom: 'var(--space-4)', color: 'white'
+                  }}>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                      <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+                    </svg>
+                  </div>
+                  <h3 style={{ fontSize: 'var(--text-lg)', marginBottom: 'var(--space-2)' }}>
+                    {t(`service_${key}` as const)}
+                  </h3>
+                  <p style={{ fontSize: 'var(--text-sm)', color: 'var(--color-text-light)' }}>
+                    {t(`service_${key}_desc` as const)}
+                  </p>
                 </div>
-                <h3 style={{ fontSize: 'var(--text-lg)', marginBottom: 'var(--space-2)' }}>
-                  {t(`service_${key}` as const)}
-                </h3>
-                <p style={{ fontSize: 'var(--text-sm)', color: 'var(--color-text-light)' }}>
-                  {t(`service_${key}_desc` as const)}
-                </p>
-              </div>
-            ))}
+              ))
+            )}
           </div>
           <div className="section-footer">
             <Link to={`${prefix}/services`} className="btn btn-secondary">

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useLocale } from '../contexts/LocaleContext';
-import { submitAppointment, useBranches } from '../hooks/usePocketBase';
+import { submitAppointment, useBranches, useServices } from '../hooks/usePocketBase';
 import type { TranslationKey } from '../i18n/en';
 import './BookAppointmentPage.css';
 
@@ -17,6 +17,7 @@ const serviceOptions = [
 export default function BookAppointmentPage() {
   const { t, localizedField } = useLocale();
   const { branches } = useBranches();
+  const { services } = useServices();
 
   const [form, setForm] = useState({
     full_name: '',
@@ -157,11 +158,17 @@ export default function BookAppointmentPage() {
                 onChange={e => updateField('service', e.target.value)}
               >
                 <option value="">{t('form_service')}</option>
-                {serviceOptions.map(key => (
-                  <option key={key} value={key}>
-                    {t(`service_${key}` as TranslationKey)}
-                  </option>
-                ))}
+                {services.length > 0
+                  ? services.map(s => (
+                      <option key={s.id} value={s.key || s.id}>
+                        {s[localizedField('title')] || s.title_en || (s.key ? t(`service_${s.key}` as TranslationKey) : s.id)}
+                      </option>
+                    ))
+                  : serviceOptions.map(key => (
+                      <option key={key} value={key}>
+                        {t(`service_${key}` as TranslationKey)}
+                      </option>
+                    ))}
               </select>
               {errors.service && <div className="form-error">{errors.service}</div>}
             </div>
@@ -189,6 +196,7 @@ export default function BookAppointmentPage() {
             <textarea
               id="message"
               className="form-textarea"
+              rows={4}
               value={form.message}
               onChange={e => updateField('message', e.target.value)}
             />

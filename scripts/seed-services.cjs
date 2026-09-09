@@ -16,7 +16,7 @@ for (const line of envContent.split('\n')) {
   }
 }
 
-const pbUrl = env.VITE_POCKETBASE_URL || 'https://kn-pb.kareemzaher.com';
+const pbUrl = env.VITE_POCKETBASE_URL;
 const adminEmail = env.VITE_POCKETBASE_ADMIN_EMAIL;
 const adminPassword = env.VITE_POCKETBASE_ADMIN_PASSWORD;
 
